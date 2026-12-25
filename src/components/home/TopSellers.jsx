@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
 import Skeleton from "../UI/Skeleton";
-  
+
 const API_URL =
   "https://us-central1-nft-cloud-functions.cloudfunctions.net/topSellers";
 
@@ -35,11 +35,15 @@ const TopSellers = () => {
           </div>
           <div className="col-md-12">
             <ol className="author_list">
-                            {loading
+              {loading
                 ? new Array(12).fill(0).map((_, index) => (
                     <li key={index}>
                       <div className="author_list_pp">
-                        <Skeleton width="50px" height="50px" borderRadius="50%" />
+                        <Skeleton
+                          width="50px"
+                          height="50px"
+                          borderRadius="50%"
+                        />
                       </div>
                       <div className="author_list_info">
                         <Skeleton width="100px" height="20px" />
